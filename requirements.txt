@@ -1,0 +1,4 @@
+# LLM client (works with OpenAI or any OpenAI-compatible gateway).
+openai>=1.30.0
+# Optional: load OPENAI_* from a .env file.
+python-dotenv>=1.0.0
