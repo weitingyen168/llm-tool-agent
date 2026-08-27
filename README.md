@@ -1,5 +1,7 @@
 # LLM Tool-Using Agent (with Human-in-the-Loop Approval)
 
+![CI](https://github.com/weitingyen168/llm-tool-agent/actions/workflows/ci.yml/badge.svg)
+
 A small, provider-agnostic AI agent that reasons in a loop, calls **tools** to
 get things done, and — crucially — **asks a human to approve any side-effecting
 action** before it runs. Pairs naturally with any tool source, including MCP
