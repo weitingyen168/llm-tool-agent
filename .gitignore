@@ -3,5 +3,10 @@ __pycache__/
 .venv/
 venv/
 .env
+# coverage artifacts
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
 # demo tool output
 notes.txt

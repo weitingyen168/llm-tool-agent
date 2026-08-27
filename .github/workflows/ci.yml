@@ -22,5 +22,5 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt -r requirements-dev.txt
 
-      - name: Unit tests (offline)
-        run: pytest -q
+      - name: Unit tests (offline) with coverage
+        run: pytest --cov=agent --cov-report=term-missing
