@@ -1,6 +1,8 @@
 # LLM Tool-Using Agent (with Human-in-the-Loop Approval)
 
 ![CI](https://github.com/weitingyen168/llm-tool-agent/actions/workflows/ci.yml/badge.svg)
+![Python](https://img.shields.io/badge/python-3.11-blue.svg)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
 A small, provider-agnostic AI agent that reasons in a loop, calls **tools** to
 get things done, and — crucially — **asks a human to approve any side-effecting
@@ -63,9 +65,21 @@ agent (e.g. against my `rag-mcp-server`).
 ```bash
 python tests/test_approval.py
 python tests/test_agent.py
-# or: pytest -q
+# or run the full suite with coverage (configured in pytest.ini):
+pytest
 ```
-Tests use a scripted fake LLM — no API key, no network, no data.
+Tests use a scripted fake LLM — no API key, no network, no data. Coverage is
+reported for the `agent` package via `pytest-cov`; the core loop, approval gate,
+and tool registry are covered, while the interactive `cli.py` and the live
+OpenAI code path in `llm.py` are exercised manually rather than in offline unit
+tests.
+
+## Results / Output
+Running `python -m agent.cli` starts an interactive session: the agent prints
+each proposed tool call, pauses at the approval gate for any write tool, and
+returns a final natural-language answer once the loop resolves (or a bounded
+"max steps" message if it cannot). Denied actions are reported back to the model
+so it can adapt instead of failing.
 
 ## Design notes
 - **Dependency-inverted LLM**: the loop knows nothing about OpenAI specifics.
