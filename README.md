@@ -7,15 +7,14 @@ get things done, and — crucially — **asks a human to approve any side-effect
 action** before it runs. Pairs naturally with any tool source, including MCP
 servers.
 
-> Clean-room implementation demonstrating a safe tool-using agent pattern.
-> **No data or fabricated examples** — the demo tools are trivial (`add`,
-> `save_note`).
+> The demo tools are deliberately tiny (`add`, `save_note`) so the approval flow
+> is easy to follow.
 
 ## Why the approval gate matters
 Autonomous agents are useful right up until they *do* something irreversible.
 This agent separates **read** tools (run freely) from **write** tools
 (`requires_approval=True`), which are gated behind a human yes/no before they
-execute. That single boundary is what makes an agent safe to deploy.
+execute, so nothing irreversible happens without someone saying yes.
 
 ## How it works
 ```
@@ -57,7 +56,7 @@ registry.register(Tool(
 ))
 ```
 Point `handler` at an MCP server's tool call to turn this into an MCP client
-agent (e.g. against my `rag-mcp-server`).
+agent (e.g. against my [rag-mcp-server](https://github.com/weitingyen168/rag-mcp-server)).
 
 ## Tests
 ```bash
